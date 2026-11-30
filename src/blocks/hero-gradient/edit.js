@@ -28,8 +28,10 @@ import {
 import {
 	PanelBody,
 	TextControl,
+	TextareaControl,
 	ToggleControl,
 	Button,
+	ExternalLink,
 } from '@wordpress/components';
 
 /**
@@ -62,6 +64,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const {
 		mediaId,
 		mediaUrl,
+		alt,
 		mobileMediaId,
 		mobileMediaUrl,
 		smokeyFade,
@@ -72,10 +75,16 @@ export default function Edit( { attributes, setAttributes } ) {
 	} = attributes;
 	const blockProps = useBlockProps();
 
+	// Copy the library alt once on select, like core Image/Cover.
 	const onSelectMedia = ( media ) =>
-		setAttributes( { mediaId: media.id, mediaUrl: media.url } );
+		setAttributes( {
+			mediaId: media.id,
+			mediaUrl: media.url,
+			alt: media.alt || '',
+		} );
 
-	const onRemoveMedia = () => setAttributes( { mediaId: 0, mediaUrl: '' } );
+	const onRemoveMedia = () =>
+		setAttributes( { mediaId: 0, mediaUrl: '', alt: '' } );
 
 	const onSelectMobileMedia = ( media ) =>
 		setAttributes( { mobileMediaId: media.id, mobileMediaUrl: media.url } );
@@ -103,7 +112,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody title={ __( 'Background Image', 'utk-wds' ) }>
 					<p>
 						{ __(
-							'The image is decorative and sits behind a dark overlay, so it has no alt text. A placeholder image shows until one is chosen.',
+							'A placeholder image shows until one is chosen.',
 							'utk-wds'
 						) }
 					</p>
@@ -112,6 +121,31 @@ export default function Edit( { attributes, setAttributes } ) {
 							className="hero-gradient__image-preview"
 							src={ mediaUrl }
 							alt=""
+						/>
+					) }
+					{ mediaUrl && (
+						<TextareaControl
+							__nextHasNoMarginBottom
+							label={ __( 'Alternative text', 'utk-wds' ) }
+							value={ alt }
+							onChange={ ( value ) =>
+								setAttributes( { alt: value } )
+							}
+							help={
+								<>
+									<ExternalLink href="https://www.w3.org/WAI/tutorials/images/decision-tree/">
+										{ __(
+											'Describe the purpose of the image.',
+											'utk-wds'
+										) }
+									</ExternalLink>
+									<br />
+									{ __(
+										'Leave empty if decorative.',
+										'utk-wds'
+									) }
+								</>
+							}
 						/>
 					) }
 					<div className="hero-gradient__image-actions">
@@ -146,7 +180,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody title={ __( 'Mobile Image', 'utk-wds' ) }>
 					<p>
 						{ __(
-							'Optional. Replaces the background image on screens narrower than 600px. Use a taller crop so the subject stays in frame. Falls back to the background image when empty.',
+							'Optional. Replaces the background image on screens narrower than 600px. Use a taller crop so the subject stays in frame. Falls back to the background image when empty. Uses the background image’s alternative text, so both should show the same subject.',
 							'utk-wds'
 						) }
 					</p>
