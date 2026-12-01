@@ -44,11 +44,15 @@
 				}
 
 				& > a {
-					padding-bottom: calc(
-						var(--wp--preset--spacing--x-small) / 2
-					);
 					&::before {
 						content: url(./assets/svg/sidebar-arrow.svg);
+					}
+
+					// Tighten only when a .children submenu follows.
+					&:not(:last-child) {
+						padding-bottom: calc(
+							var(--wp--preset--spacing--x-small) / 2
+						);
 					}
 				}
 				.children {
