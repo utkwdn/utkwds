@@ -16,6 +16,7 @@
 
 $utkwds_hg_media_id   = isset( $attributes['mediaId'] ) ? absint( $attributes['mediaId'] ) : 0;
 $utkwds_hg_media_url  = isset( $attributes['mediaUrl'] ) ? $attributes['mediaUrl'] : '';
+$utkwds_hg_alt        = isset( $attributes['alt'] ) ? $attributes['alt'] : '';
 $utkwds_hg_mobile_id  = isset( $attributes['mobileMediaId'] ) ? absint( $attributes['mobileMediaId'] ) : 0;
 $utkwds_hg_mobile_url = isset( $attributes['mobileMediaUrl'] ) ? $attributes['mobileMediaUrl'] : '';
 $utkwds_hg_fade       = ! empty( $attributes['smokeyFade'] );
@@ -24,7 +25,9 @@ $utkwds_hg_body       = isset( $attributes['body'] ) ? $attributes['body'] : '';
 $utkwds_hg_link_url   = isset( $attributes['linkUrl'] ) ? trim( $attributes['linkUrl'] ) : '';
 $utkwds_hg_link_text  = isset( $attributes['linkText'] ) ? $attributes['linkText'] : '';
 
-// Decorative, above-the-fold image: empty alt, no lazy loading, high priority.
+// Above-the-fold image: no lazy loading, high priority. Alt is the block's own
+// copy (taken from the Media Library on select, like core Image/Cover), so
+// later library edits don't change it and an empty value marks it decorative.
 $utkwds_hg_image = '';
 if ( $utkwds_hg_media_id ) {
 	$utkwds_hg_image = wp_get_attachment_image(
@@ -33,7 +36,7 @@ if ( $utkwds_hg_media_id ) {
 		false,
 		array(
 			'class'         => 'hero-gradient__image',
-			'alt'           => '',
+			'alt'           => $utkwds_hg_alt,
 			'sizes'         => '100vw',
 			'loading'       => false,
 			'fetchpriority' => 'high',
@@ -43,14 +46,18 @@ if ( $utkwds_hg_media_id ) {
 
 // Fall back to the stored URL if the attachment is gone, then to the theme
 // placeholder (matches edit.js) so the hero never renders without a photo.
+// The placeholder is always decorative; the stored alt only describes the
+// editor's chosen image.
 if ( ! $utkwds_hg_image ) {
 	if ( ! $utkwds_hg_media_url ) {
 		$utkwds_hg_media_url = get_theme_file_uri( 'assets/images/repeat-placeholder-1700x700.jpg' );
+		$utkwds_hg_alt       = '';
 	}
 
 	$utkwds_hg_image = sprintf(
-		'<img class="hero-gradient__image" src="%s" alt="" fetchpriority="high" />',
-		esc_url( $utkwds_hg_media_url )
+		'<img class="hero-gradient__image" src="%s" alt="%s" fetchpriority="high" />',
+		esc_url( $utkwds_hg_media_url ),
+		esc_attr( $utkwds_hg_alt )
 	);
 }
 
