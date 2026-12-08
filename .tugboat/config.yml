@@ -20,9 +20,7 @@ services:
             init:
                 # Install prerequisite packages.
                 - apt-get update
-                - curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
-                - apt-get install -y nodejs chromium rsync libzip-dev libmagickwand-dev libxdamage1 libxkbcommon0 libasound2 libnss3 libatk1.0-0 libatk-bridge2.0-0
-                - node -v && npm -v && chromium --version
+                - apt-get install -y rsync libzip-dev libmagickwand-dev nodejs npm libxdamage1 libxkbcommon0 libasound2 libnss3 libatk1.0-0 libatk-bridge2.0-0
 
                 # Clean apt cache directly after install.
                 - apt-get clean
@@ -84,8 +82,7 @@ services:
                 - cd ${DOCROOT} && wp utkwds kitchen-sink add && wp post list --post_type=page --meta_key=kitchensink --fields=ID,url,post_title --format=json > exported_pages.json
 
                 # Run Percy tests.
-                # Use the system Chromium so Percy and Puppeteer skip their own browser downloads.
-                - export PERCY_BROWSER_EXECUTABLE=/usr/bin/chromium PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium && cd ${TUGBOAT_ROOT}/src/tests/percy/ && npm install -g @percy/cli@1 && chmod +x snapshot.sh && ./snapshot.sh
+                - cd ${TUGBOAT_ROOT}/src/tests/percy/ && npm install -g @percy/cli && chmod +x snapshot.sh && ./snapshot.sh
 
                 # Remove percy and npm modules and clean npm cache to save space.
                 - npm uninstall -g @percy/cli

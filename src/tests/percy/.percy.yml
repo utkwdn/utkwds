@@ -1,0 +1,7 @@
+version: 2
+discovery:
+  # One page at a time keeps Percy's own Chromium within the container's memory.
+  concurrency: 1
+  launch-options:
+    args:
+      - --disable-dev-shm-usage

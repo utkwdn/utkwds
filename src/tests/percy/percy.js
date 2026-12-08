@@ -12,10 +12,15 @@ const percySnapshot = require( '@percy/puppeteer' );
 	// Create a new browser instance
 	const browser = await puppeteer.launch( {
 		headless: true,
-		args: [ '--no-sandbox', '--disable-setuid-sandbox' ],
+		// Allow slow DOM serialization on large pages.
+		protocolTimeout: 120000,
+		args: [
+			'--no-sandbox',
+			'--disable-setuid-sandbox',
+			// Containers have a tiny /dev/shm; without this Chromium crashes.
+			'--disable-dev-shm-usage',
+		],
 	} );
-	const page = await browser.newPage();
-	await page.setViewport( { width: 1080, height: 1024 } );
 
 	const PERCY_BRANCH = process.env.PERCY_BRANCH;
 	let BASE_URL = '';
@@ -72,6 +77,10 @@ const percySnapshot = require( '@percy/puppeteer' );
 				// let url = `${BASE_URL}${uri}`;
 				let url = item.url;
 				console.log( `Navigating to ${ url }` );
+				// Use a fresh tab per URL so one crashed page doesn't
+				// break every snapshot after it.
+				const page = await browser.newPage();
+				await page.setViewport( { width: 1080, height: 1024 } );
 				try {
 					await page.goto( url, {
 						waitUntil: 'networkidle0',
@@ -83,6 +92,8 @@ const percySnapshot = require( '@percy/puppeteer' );
 						'An error occurred while taking snapshots:',
 						error
 					);
+				} finally {
+					await page.close().catch( () => {} );
 				}
 			} else {
 				console.warn( 'No "url" property found in item:', item );
