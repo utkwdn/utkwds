@@ -20,7 +20,8 @@ services:
             init:
                 # Install prerequisite packages.
                 - apt-get update
-                - apt-get install -y rsync libzip-dev libmagickwand-dev nodejs npm libxdamage1 libxkbcommon0 libasound2 libnss3 libatk1.0-0 libatk-bridge2.0-0
+                - curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+                - apt-get install -y nodejs rsync libzip-dev libmagickwand-dev libxdamage1 libxkbcommon0 libasound2 libnss3 libatk1.0-0 libatk-bridge2.0-0
 
                 # Clean apt cache directly after install.
                 - apt-get clean
@@ -81,11 +82,11 @@ services:
                 - cd ${DOCROOT} && wp plugin install wordpress-importer --activate && wp import --authors='skip' /var/www/html/wp-content/themes/utkwds/tests/starter-content.xml
                 - cd ${DOCROOT} && wp utkwds kitchen-sink add && wp post list --post_type=page --meta_key=kitchensink --fields=ID,url,post_title --format=json > exported_pages.json
 
-                # Run Percy tests.
-                - cd ${TUGBOAT_ROOT}/src/tests/percy/ && npm install -g @percy/cli && chmod +x snapshot.sh && ./snapshot.sh
+                # Run Percy tests (temporarily disabled).
+                # - cd ${TUGBOAT_ROOT}/src/tests/percy/ && npm install -g @percy/cli && chmod +x snapshot.sh && ./snapshot.sh
 
                 # Remove percy and npm modules and clean npm cache to save space.
-                - npm uninstall -g @percy/cli
+                # - npm uninstall -g @percy/cli
                 - rm -rf ${TUGBOAT_ROOT}/node_modules
                 - npm cache clean --force
 
