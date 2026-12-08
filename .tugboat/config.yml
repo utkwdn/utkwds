@@ -20,7 +20,8 @@ services:
             init:
                 # Install prerequisite packages.
                 - apt-get update
-                - apt-get install -y rsync libzip-dev libmagickwand-dev nodejs npm libxdamage1 libxkbcommon0 libasound2 libnss3 libatk1.0-0 libatk-bridge2.0-0
+                - curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+                - apt-get install -y nodejs rsync libzip-dev libmagickwand-dev libxdamage1 libxkbcommon0 libasound2 libnss3 libatk1.0-0 libatk-bridge2.0-0
 
                 # Clean apt cache directly after install.
                 - apt-get clean
