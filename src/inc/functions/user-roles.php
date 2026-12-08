@@ -44,7 +44,7 @@ add_action( 'admin_init', 'utkwds_add_gravityforms_caps_to_editor' );
 // ---------------------------------------------------------------------------------
 // Bump version number to trigger WDS role rebuild if role definitions below change.
 // ---------------------------------------------------------------------------------
-define( 'WDS_CUSTOM_ROLES_VERSION', '1.3.0' );
+define( 'WDS_CUSTOM_ROLES_VERSION', '1.2.2' );
 
 
 /**
@@ -74,11 +74,15 @@ function wds_get_role_definitions() {
 				'gravityforms_view_entries'     => true,
 				'gravityforms_view_entry_notes' => true,
 				'gravityforms_trello'           => true,
+
+				// ACF (see utkwds_acf_settings_capability() below).
+				'utkwds_manage_acf'             => true,
 			),
 
 			// Capabilities to remove.
 			'remove'       => array(
 				// Core administration.
+				'manage_options'                          => false,
 				'moderate_comments'                       => false,
 				'import'                                  => false,
 				'export'                                  => false,
@@ -490,3 +494,18 @@ add_action(
 	},
 	1
 );
+
+/**
+ * Allow ACF access for admins and wds_admins with custom utkwds_manage_acf cap.
+ *
+ * @param string $capability The capability ACF requires.
+ * @return string
+ */
+function utkwds_acf_settings_capability( $capability ) {
+	if ( current_user_can( 'manage_options' ) ) {
+		return $capability;
+	}
+
+	return 'utkwds_manage_acf';
+}
+add_filter( 'acf/settings/capability', 'utkwds_acf_settings_capability' );
