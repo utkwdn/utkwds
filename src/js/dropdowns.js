@@ -1,5 +1,8 @@
 const toggles = document.querySelectorAll( '[data-toggle="dropdown"]' );
 
+/**
+ * Close every open dropdown menu and reset its toggle's aria-expanded.
+ */
 function closeDropdowns() {
 	document.querySelectorAll( '.dropdown-menu.show' ).forEach( ( menu ) => {
 		menu.classList.remove( 'show' );
@@ -25,9 +28,11 @@ function positionMenu( menu ) {
 	}
 }
 
+// Wire up each toggle and the menu that follows it.
 toggles.forEach( ( toggle ) => {
 	const menu = toggle.nextElementSibling;
 
+	// Open this menu, closing any other open menu first.
 	toggle.addEventListener( 'click', ( e ) => {
 		e.stopPropagation();
 
@@ -51,6 +56,7 @@ toggles.forEach( ( toggle ) => {
 		toggle.setAttribute( 'aria-expanded', isOpen.toString() );
 	} );
 
+	// Close the menu once one of its items is chosen.
 	menu.addEventListener( 'click', ( e ) => {
 		if ( e.target.classList.contains( 'dropdown-item' ) ) {
 			menu.classList.remove( 'show' );
@@ -59,10 +65,12 @@ toggles.forEach( ( toggle ) => {
 	} );
 } );
 
+// Close menus on any click outside a toggle.
 document.addEventListener( 'click', () => {
 	closeDropdowns();
 } );
 
+// Close menus on Escape.
 document.addEventListener( 'keydown', ( e ) => {
 	if ( e.key === 'Escape' ) {
 		closeDropdowns();
