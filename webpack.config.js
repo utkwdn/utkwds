@@ -45,6 +45,11 @@ module.exports = {
 			'src/js',
 			'post-filters.js'
 		),
+		'js/back-to-top': path.resolve(
+			process.cwd(),
+			'src/js',
+			'back-to-top.js'
+		),
 
 		// SCSS-only entries.
 		'editor-restrict': path.resolve(
