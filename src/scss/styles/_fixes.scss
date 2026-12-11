@@ -105,22 +105,13 @@ footer.site-footer.wp-block-template-part {
 
 // Constrained layout zeroes the last child's bottom margin, so plain blocks
 // (p, lists, headings) would sit flush on the footer. Single posts are skipped
-// since the tags section and .utkwds-single-content padding handle that gap.
-:not(.utkwds-single-content) > .wp-block-post-content > :last-child {
-	margin-bottom: var(--wp--preset--spacing--x-large) !important;
-}
-
-.wp-block-post-content > .wp-block-cover.utkwds-sub-footer-link-list:last-child,
-.wp-block-post-content
-	> .wp-block-cover.utkwds-text-media-bg-texture:last-child,
-.wp-block-post-content > .has-light-background-color:last-child,
-.wp-block-post-content > .has-smokey-background-color:last-child,
-.wp-block-post-content > .utkwds-gallery:last-child,
-.wp-block-post-content > .utkwds-quote-media-orange:last-child,
-.wp-block-post-content > .utkwds-quote-text-orange:last-child,
-.wp-block-post-content
-	> .utkwds-stack-3up.has-clear-to-orange-gradient-background:last-child {
-	margin-bottom: 0px !important;
+// since the tags section and .utkwds-single-content padding handle that gap,
+// and full-width sections stay flush on purpose.
+// No !important, so a bottom margin set in the editor still wins.
+:not(.utkwds-single-content)
+	> .wp-block-post-content
+	> :last-child:not(.alignfull) {
+	margin-bottom: var(--wp--preset--spacing--x-large);
 }
 
 // fix margin between blocks with background colors
