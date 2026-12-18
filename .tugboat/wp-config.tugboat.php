@@ -34,6 +34,9 @@ $table_prefix = 'wp_';
 /** For developers: WordPress debugging mode. */
 define( 'WP_DEBUG', false );
 
+// Previews deploy theme changes without bumping the version, so skip theme caches.
+define( 'WP_DEVELOPMENT_MODE', 'theme' );
+
 /* That's all, stop editing! Happy publishing. */
 
 /** Absolute path to the WordPress directory. */

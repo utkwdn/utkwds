@@ -17,7 +17,6 @@
 	},
 	"devDependencies": {
 		"@percy/cli": "^1.33.1",
-		"@percy/puppeteer": "^2.0.4-beta.2",
 		"@wordpress/env": "^12.2.0",
 		"@wordpress/prettier-config": "^5.2.0",
 		"@wordpress/scripts": "^37.2.0",
