@@ -118,6 +118,7 @@ function utkwds_editor_assets() {
 }
 add_action( 'enqueue_block_editor_assets', 'utkwds_editor_assets' );
 
+require_once 'inc/functions/back-to-top.php';
 require_once 'inc/functions/block-styles.php';
 require_once 'inc/functions/category-featured.php';
 require_once 'inc/functions/customizer.php';
